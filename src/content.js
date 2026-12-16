@@ -1,46 +1,35 @@
-// Cada escena admite un montaje opcional. Las posiciones y el ancho se expresan
-// como porcentajes del plano del producto. depth controla el orden de las capas.
-// Ejemplo en un objeto de acción: art:{src:'assets/web/foto.webp',alt:'…',
-// x:50,y:50,width:100,depth:3,angle:0,travel:30,mobile:{width:85,y:48}}
+// Las imágenes viven en assets/web. Cada plano admite width, x, y, depth,
+// tilt y travel. mobile permite sustituir esos valores en vertical.
 const pillars=[
- {name:'Escucha',props:['herramientas','flexometro'], scenes:[
- {item:'easydoro',title:'Escuchamos para entender. Entendemos para ayudar.',
- text:'En Tropicana hablaremos con los oyentes sobre sus necesidades y proyectos. EasyDoro les dará consejos y soluciones para dar el siguiente paso.'},
- {item:'easydoro',title:'EasyDoro te escucha',
- text:'Con preguntas, audios y conversaciones en Tropicana conoceremos las dudas y los proyectos de los oyentes para su hogar.'},
- {item:'taladro',title:'Las recomendaciones de EasyDoro',
- text:'En su sección semanal de Tropicana, EasyDoro compartirá contenidos animados y consejos prácticos inspirados en esas necesidades.'},
- {item:'pintura',title:'De las conversaciones a las soluciones',
- text:'Cada mes identificaremos los temas que más interesan a los oyentes y crearemos contenidos sobre las soluciones de EASY.'}
+ {name:'Escucha',props:['herramientas','flexometro'],hero:{item:'easydoro',alt:'EasyDoro'},
+ title:'Escuchamos para entender. Entendemos para ayudar.',
+ text:'En Tropicana conoceremos las necesidades y proyectos de los oyentes. EasyDoro les ofrecerá consejos y soluciones para dar el siguiente paso.',
+ actions:[
+ ['EasyDoro te escucha','A través de conversaciones en Tropicana, conoceremos las dudas y proyectos de los oyentes para su hogar.'],
+ ['Las recomendaciones de EasyDoro','Consejos prácticos y contenidos animados en su sección semanal, inspirados en las necesidades de los oyentes.'],
+ ['De las conversaciones a las soluciones','Cada mes crearemos contenidos sobre las soluciones de EASY a partir de los temas que más interesan a las audiencias.']
  ]},
- {name:'Ayuda',props:['brocha','muestrario'],scenes:[
- {item:'sillon',title:'Porque transformar un hogar también puede transformar una vida.',
- text:'Con Bésame y Tropicana conoceremos a familias que sueñan con renovar sus espacios y aún no han podido hacerlo. EASY y Bésame se unirán para transformar el hogar de una de ellas.'},
- {item:'planta',title:'Historias que merecen ser escuchadas',
- text:'Invitaremos a las personas a contar su historia o postular a una familia que necesite renovar un espacio de su hogar.'},
- {item:'pintura',title:'Hagamos realidad el cambio',
- text:'Elegiremos una historia y, con el apoyo de EASY, renovaremos el espacio elegido con sus productos, materiales y soluciones.'},
- {item:'sillon',title:'Una transformación para compartir',
- text:'Contaremos la historia de la familia antes, durante y después de la renovación para mostrar cómo EASY la acompaña a cumplir su sueño.'}
+ {name:'Ayuda',props:['brocha'],hero:{item:'familia',alt:'Un padre y su hijo sonríen juntos',travel:4},
+ title:'Porque transformar un hogar también puede transformar una vida.',
+ text:'Con Bésame y Tropicana conoceremos a familias que sueñan con renovar su hogar y aún no han podido hacerlo. EASY y Bésame harán realidad el sueño de una de ellas.',
+ actions:[
+ ['Historias que merecen ser escuchadas','Invitaremos a las personas a contar su historia o postular a una familia que necesite renovar un espacio de su hogar.'],
+ ['Hagamos realidad el cambio','Elegiremos una historia y transformaremos el espacio elegido con el apoyo, los productos y las soluciones de EASY.'],
+ ['Una transformación para compartir','Acompañaremos a la familia y contaremos su historia antes, durante y después de la renovación.']
  ]},
- {name:'Suma',campaign:'EASY cerca de ti',props:['planta','taladro'],scenes:[
- {item:'flexometro',title:'Porque cuando nos unimos, hacemos posibles más cosas.',
- text:'Con EASY cerca de ti llevaremos las voces y audiencias de las emisoras a las tiendas. Los encuentros, las actividades y los contenidos en vivo serán una oportunidad para aprender y descubrir nuevos proyectos.'},
- {item:'sillon',title:'EASY llega a tu ciudad',
- text:'Con las emisoras de PRISA Media elegiremos tiendas y zonas estratégicas para conectar con las comunidades locales.'},
- {item:'herramientas',title:'Las emisoras se toman EASY',
- text:'Los talentos transmitirán en vivo desde las tiendas e invitarán al público a participar en concursos y actividades, además de compartir recomendaciones.'},
- {item:'acabados',title:'Descubre todo lo que puedes hacer',
- text:'Los visitantes recorrerán las categorías, conocerán productos y participarán en experiencias relacionadas con sus proyectos.'},
- {item:'lampara',title:'La experiencia continúa en digital',
- text:'Ampliaremos el alcance de cada jornada con contenidos, transmisiones y publicaciones digitales.'}
- ]},
- {name:'Y celebra',props:['flexometro','pintura'],scenes:[
- {item:'sillon',title:'¡Todos somos expertos en algo!',
- text:'Hay expertos en renovar espacios, en encontrar soluciones y hasta en dirigir a su equipo desde el sofá. EASY y PRISA Media celebrarán esas pasiones con experiencias para demostrar lo que sabemos.'},
- {item:'taladro',title:'El Mundo EASY',lead:'Demuestra qué tanto sabes.',
- text:'Con Radioacktiva crearemos una tienda EASY virtual. Los participantes explorarán categorías, buscarán productos y resolverán desafíos sobre el hogar para competir por puntos, premios y beneficios.'},
- {item:'sillon',title:'El Experto del Partido',lead:'Porque todos llevamos un técnico por dentro.',
- text:'En los espacios deportivos de PRISA Media, los aficionados podrán hacer pronósticos, debatir y votar por los jugadores destacados de cada partido. Definiremos la dinámica junto al equipo de deportes.'}
+ {name:'Suma',props:['flexometro'],hero:{item:'territorio',tilt:9,alt:'Mapa ilustrativo de zonas de influencia, sin ubicaciones reales'},
+ title:'Conocemos el territorio. Activamos las oportunidades.',
+ text:'A través de nuestra inteligencia de audiencias, identificamos la cercanía de las personas a las tiendas EASY, sus hábitos, afinidades e intereses, convirtiendo la data en oportunidades de comunicación y experiencias de marca.',
+ actions:[
+ ['Inteligencia que se convierte en acción','Identificamos zonas de influencia y oportunidades de tráfico para diseñar estrategias de comunicación radial, digital y presencial, adaptadas a las necesidades de cada tienda.'],
+ ['EASY llega a tu ciudad','Activamos estratégicamente las tiendas EASY, potenciando su visibilidad, atrayendo nuevas audiencias y generando oportunidades de visita.'],
+ ['Nuestras marcas se toman EASY','Con nuestros talentos, transmisiones y experiencias en punto de venta, conectamos con las comunidades antes, durante y después de cada activación.']
+ ],method:['Mapear','Conocer','Activar','Aprender']},
+ {name:'Y celebra',props:['lampara','pintura'],hero:{item:'sillon',tilt:-5},fan:null,casa:null,
+ title:'La pasión también nos hace expertos.',
+ text:'El deporte será un territorio de EXPERTOS EASY, conectando la pasión de los colombianos con oportunidades de escuchar, ayudar, sumar y celebrar junto a nuestras marcas deportivas.',
+ actions:[
+ ['El Jugador Experto','Celebramos el talento y la experiencia de quienes hacen la diferencia en la cancha durante partidos seleccionados de fútbol.'],
+ ['La Casa Experta EASY','Un espacio donde nuestros talentos y expertos invitados crearán contenidos deportivos, integrando naturalmente los productos y soluciones de EASY.']
  ]}
 ]

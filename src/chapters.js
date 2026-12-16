@@ -18,39 +18,39 @@
  const word=add(bridge,'div','word')
  const letters=pillars.map(({name})=>add(word,'div','letter','<span>'+name[0]+'</span>'+name))
  const edges=['brocha','planta','flexometro'].map(item=>photo(bridge,item))
- const chapters=pillars.map(({name,campaign,props,scenes},i)=>{
+ const chapters=pillars.map(({name,title,text,actions,props,method,hero,fan,casa},i)=>{
    const panel=add(screen,'article','chapter '+(i%2?'sun':''))
-   const glyph=add(panel,'div','glyph',name[0])
+   panel.id=name[0]
+   const glyph=add(add(panel,'div','glyph'),'div','letter-plane',name[0])
    glyph.setAttribute('aria-hidden','true')
-   const mark=add(panel,'h2','mark',name+(campaign?' <small>· '+campaign+'</small>':''))
    const floats=props.map(item=>photo(panel,item))
-   const actions=add(panel,'div','actions')
-   const steps=scenes.map(({item,title,text,lead,art},j)=>{
-     const id=name[0]+String(j).padStart(2,'0')
-     const step=add(j?actions:panel,'div','step')
-     if(!j)panel.insertBefore(step,actions)
-     step.id=id
-     const copy=add(step,'div','message')
-     if(j)add(copy,'div','number','0'+j)
-     add(copy,'h3',title.length>47?'long':'',title)
-     if(lead)add(copy,'p','lead',lead)
-     add(copy,'p','body',text)
-     const focus=add(step,'div','focus')
-     const product=photo(focus,item)
-     if(art?.src){
-       const img=add(focus,'img','montage')
-       img.alt=art.alt||''
-       img.loading='lazy'
-       img.onload=()=>product.hidden=true
-       img.onerror=()=>{img.hidden=true; product.hidden=false}
-       img.src=art.src
-     }
-     return {step,copy,focus,art,item}
+   const planes=[fan||hero,casa].filter(Boolean).map((data,k)=>{
+     const el=add(panel,'div',k?'scene-art secondary':'scene-art')
+     const img=add(add(el,'div','motion'),'img','')
+     img.alt=data.alt||''
+     img.loading='lazy'
+     img.src='assets/web/'+data.item+'.webp'
+     return {el,data,motion:img.parentElement}
    })
-   return {panel,glyph,mark,floats,steps}
+   const copy=add(panel,'div','chapter-copy')
+   const mark=add(copy,'h2','mark',name)
+   const lead=add(copy,'div','strategy')
+   add(lead,'h3','',title)
+   add(lead,'p','',text)
+   const rows=actions.map(([heading,description])=>{
+     const row=add(copy,'div','action')
+     add(row,'h4','',heading)
+     add(row,'p','',description)
+     return row
+   })
+   if(method){
+     const line=add(panel,'p','method',method.join(' · '))
+     add(line,'small','','Datos de movilidad y afinidades tratados de forma autorizada y agregada.')
+   }
+   return {panel,glyph,mark,lead,rows,floats,planes}
  })
  const end=add(screen,'div','finale')
- const close=add(end,'div','closing','<h2>Hagámoslo<strong>EASY.</strong></h2><p>Los grandes cambios empiezan con una idea.<br>Hagámosla realidad juntos.</p><div class="brand">EASY × PRISA MEDIA</div>')
+ const close=add(end,'div','closing','<h2>EXPERTOS<strong>EASY.</strong></h2><p>Los grandes cambios empiezan con una idea.<br>Hagámosla realidad juntos.</p>')
  const last=['easydoro','rodillo-frontal','pintura','taladro'].map(item=>photo(end,item))
 
  gsap.matchMedia().add({portrait:'(max-aspect-ratio:1/1)',reduce:'(prefers-reduced-motion:reduce)',all:'all'},({conditions:{portrait,reduce}})=>{
@@ -73,30 +73,28 @@
      leave(el,2.72,-120)
    })
    // En vertical la altura del texto determina el recorrido de cada capítulo.
-   function configure({focus,art,item},direction,j){
-     const img=focus.querySelector('.montage')
-     const cfg={x:50,y:50,width:100,depth:3,angle:0,travel:52,...art,...(portrait?art?.mobile:{})}
-     if(img)gsap.set(img,{left:cfg.x+'%',top:cfg.y+'%',width:cfg.width+'%',xPercent:-50,yPercent:-50,rotation:cfg.angle})
-     gsap.set(focus,{zIndex:cfg.depth})
-     return {tilt:item==='easydoro'||img?0:direction*(j%2?7:-6),travel:cfg.travel}
+   function configure({el,data}){
+     const cfg={tilt:0,depth:3,travel:12,...data,...(portrait?data.mobile:{})}
+     gsap.set(el,{zIndex:cfg.depth})
+     gsap.set(el.firstChild,{rotation:cfg.tilt})
+     for(const key of ['width','x','y']){
+       if(cfg[key]!=null)gsap.set(el,{['--'+key]:cfg[key]+'%'})
+     }
+     return cfg.travel*m
    }
    if(portrait){
      root.style.height='auto'
      ScrollTrigger.create({trigger:runway,start:'top top',end:'bottom bottom',animation:t,scrub:true})
-     chapters.forEach(({panel,glyph,floats,steps},i)=>{
+     chapters.forEach(({panel,glyph,floats,planes,rows})=>{
        const scroll={trigger:panel,start:'top bottom',end:'bottom top',scrub:true}
        if(m){
          gsap.fromTo(glyph,{yPercent:12},{yPercent:-26,scale:1.2,scrollTrigger:scroll})
          gsap.fromTo(floats,{rotation:-16,yPercent:44},{rotation:18,yPercent:-90,scrollTrigger:scroll})
+         rows.forEach(row=>gsap.from(row,{opacity:0,y:18,scrollTrigger:{trigger:row,start:'top 99%',end:'top 80%',scrub:true}}))
        }
-       steps.forEach((entry,j)=>{
-         const {focus,step,copy}=entry
-         const {tilt,travel}=configure(entry,i%2?-1:1,j)
-         if(!m)return
-         const show={trigger:step,start:'top 98%',end:'top 73%',scrub:true}
-         gsap.from(copy,{opacity:0,y:22,scrollTrigger:show})
-         gsap.fromTo(focus,{rotation:tilt-10,xPercent:travel*.4,scale:.7},{rotation:tilt,xPercent:0,scale:1,scrollTrigger:show})
-         gsap.to(focus,{yPercent:j?-10:-4,scrollTrigger:{trigger:step,start:'top 73%',end:'bottom top',scrub:true}})
+       planes.forEach(plane=>{
+         const travel=configure(plane)
+         if(m)gsap.fromTo(plane.motion,{yPercent:travel},{yPercent:0,scrollTrigger:{trigger:panel,start:'top bottom',end:'top top',scrub:true}})
        })
      })
      if(m){
@@ -111,12 +109,14 @@
    leave(word,2.93,-38)
    leave(question,2.85)
    let cursor=2.95
-   chapters.forEach(({panel,glyph,mark,floats,steps},i)=>{
+   chapters.forEach(({panel,glyph,mark,lead,rows,planes,floats},i)=>{
      const direction=i%2?-1:1
      const start=cursor
-     const duration=3.6+(steps.length-4)*.3
+     const duration=i===2?2.6:2.4
      reveal(panel,start)
-     enter(mark,start+.43)
+     enter(mark,start+.30,24,.42)
+     enter(lead,start+.36,14,.46)
+     rows.forEach((row,j)=>enter(row,start+.48+j*.08,20,.42))
      t.fromTo(glyph,{xPercent:direction*18*m,yPercent:14*m,scale:1-.18*m},
        {xPercent:-direction*5*m,yPercent:-15*m,scale:1+.23*m,duration,ease:'none'},start)
      floats.forEach((el,k)=>{
@@ -126,25 +126,11 @@
        enter(el.firstChild,start+.35+k*.14,36)
        leave(el.firstChild,start+duration-.16,-80)
      })
-     const change=start+1.55
-     const exit=start+duration
-     const intro=steps[0]
-     t.from(intro.copy,{autoAlpha:0,y:()=>m*intro.copy.offsetHeight*.23,duration:.49},start+.24)
-     t.to(intro.copy,{autoAlpha:0,y:()=>-m*intro.copy.offsetHeight*.19,duration:.4},change-.25)
-     t.to(mark,{scale:1+.58*m,transformOrigin:'left top',duration:.5},change-.24)
-     steps.forEach((entry,j)=>{
-       const {copy,focus}=entry
-       const {tilt,travel}=configure(entry,direction,j)
-       const at=j?change+.105*(j-1):start+.24
-       const until=j?exit:change
-       if(j){
-         t.from(copy,{autoAlpha:0,yPercent:22*m,duration:.4},at)
-         leave(copy,exit-.18,-20)
-       }
-       t.fromTo(focus,{autoAlpha:0,xPercent:direction*travel*m,yPercent:24*m,scale:1-.3*m,rotation:tilt-12*m},
-         {autoAlpha:1,xPercent:0,yPercent:0,scale:1,rotation:tilt,duration:.49},at)
-       t.to(focus,{yPercent:-(j+3)*m,rotation:tilt+4*m,scale:1+.04*m,duration:until-at-.68,ease:'none'},at+.49)
-       t.to(focus,{autoAlpha:0,xPercent:direction*30*m,yPercent:-50*m,rotation:tilt+18*m,duration:.45},until-.19)
+     planes.forEach(plane=>{
+       const travel=configure(plane)
+       t.fromTo(plane.motion,{autoAlpha:0,xPercent:direction*travel*1.7,yPercent:travel},
+         {autoAlpha:1,xPercent:0,yPercent:0,duration:.65},start+.23)
+       t.to(plane.motion,{yPercent:-travel*.45,scale:1+travel*.004,duration:duration-.88,ease:'none'},start+.88)
      })
      cursor+=duration
    })

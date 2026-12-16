@@ -1,8 +1,4 @@
-const narrative = [
-  'Un espacio que necesita renovarse, una habitación que queremos transformar o <b>ese proyecto que llevamos tiempo aplazando.</b>',
-  'Porque nuestras necesidades cambian, nuestros sueños evolucionan y siempre encontramos nuevas razones para <b>hacer de nuestros espacios un lugar mejor.</b>',
-  'Detrás de cada proyecto hay <b>un sueño por cumplir.</b>'
-]
+const narrative=['Porque detrás de cada proyecto <b>hay un sueño por cumplir.</b>']
 document.querySelector('#concept p').textContent='Una plataforma que une a EASY y PRISA Media para estar más cerca de los colombianos, escuchar sus sueños, acompañar sus proyectos y ayudarlos a transformar sus espacios.'
 const paint=document.querySelector('#paint')
 const copies=narrative.map(text=>{
@@ -58,24 +54,26 @@ gsap.matchMedia().add({mobile:'(max-aspect-ratio:1/1)',reduce:'(prefers-reduced-
      timeline.to(el,{yPercent:-50-displacement,xPercent:-50+side*displacement*.45,rotation:i===1?0:r+motion*side*21,scale:1+motion*.08*depth,duration:2.1-depth*.3},0)
        .to(el,{autoAlpha:0,duration:.45},1.62-depth*.3)
    }else{
-     const start=.8+(i-5)*.53
-     timeline.fromTo(el,{autoAlpha:0,yPercent:-50+displacement,rotation:r-15*motion},{autoAlpha:1,yPercent:-50,rotation:r,duration:.85},start)
-       .to(el,{yPercent:-50-displacement*.46,rotation:r+10*motion,duration:3.7-start},start+.85)
-       .to(el,{autoAlpha:0,duration:.5},4.1)
+     const start=.65+(i-5)*.10
+     timeline.fromTo(el,{autoAlpha:0,yPercent:-50+displacement,rotation:r-15*motion},{autoAlpha:1,yPercent:-50,rotation:r,duration:.48},start)
+       .to(el,{yPercent:-50-displacement*.46,rotation:r+10*motion,duration:1.6-start},start+.48)
+       .to(el,{autoAlpha:0,duration:.5},1.76)
    }
  })
  timeline.to('#cue',{opacity:0,duration:.32},0)
  .to('#opening',{autoAlpha:0,yPercent:-14*motion,duration:.72},.15)
  copies.forEach((el,i)=>{
-   const start=.74+i*1.17
+   const start=.74
    timeline.fromTo(el,{autoAlpha:0,yPercent:12*motion},{autoAlpha:1,yPercent:0,duration:.4},start)
     .to(el,{autoAlpha:0,yPercent:-9*motion,duration:.36},start+.84)
  })
- timeline.to('header',{autoAlpha:0,duration:.45},3.86)
+ timeline.to('header',{autoAlpha:0,duration:.45},1.52)
+ // Mantener la duración y el desplazamiento de la pasada original.
+ timeline.addLabel("pintura",1.8)
  if(reduce){
    gsap.set(paint,{backgroundColor:'var(--red)',opacity:0})
    gsap.set('.stroke',{display:'none'})
-   timeline.to(paint,{opacity:1,duration:.55},4.38)
+   timeline.to(paint,{opacity:1,duration:.55},'pintura+=.24')
  }else{
    // La huella nace en el eje. El acercamiento final saca el mango del plano.
    const stroke=paint.querySelector('.stroke')
@@ -83,12 +81,12 @@ gsap.matchMedia().add({mobile:'(max-aspect-ratio:1/1)',reduce:'(prefers-reduced-
    const cover=()=>Math.max(1.01*paint.clientWidth/stroke.offsetWidth,
      1.1+roller.offsetHeight/paint.clientHeight)
    timeline.fromTo('.stroke',{yPercent:()=>18*roller.offsetHeight/stroke.offsetHeight},
-     {yPercent:()=>-100*Math.max((mobile && paint.clientWidth/paint.clientHeight<.465?1.1:1.23)*paint.clientHeight,roller.offsetHeight+.4*paint.clientHeight)/stroke.offsetHeight,duration:1.63,ease:'power1.inOut'},4.14)
-     .fromTo(paint,{scale:1},{scale:cover,duration:.77,ease:'power2.inOut'},4.99)
+     {yPercent:()=>-100*Math.max((mobile && paint.clientWidth/paint.clientHeight<.465?1.1:1.23)*paint.clientHeight,roller.offsetHeight+.4*paint.clientHeight)/stroke.offsetHeight,duration:1.63,ease:'power1.inOut'},'pintura+=0')
+     .fromTo(paint,{scale:1},{scale:cover,duration:.77,ease:'power2.inOut'},'pintura+=.85')
  }
- timeline.set('#concept',{autoAlpha:1},5.65)
- .from('#concept h2',{opacity:0,yPercent:15*motion,scale:1-.15*motion,duration:.65},5.71)
- .from('#concept strong',{opacity:0,yPercent:14*motion,duration:.5},5.95)
- .from('#concept p',{opacity:0,y:30*motion,duration:.52},6.29)
- .to({},{duration:.24},6.81)
+ timeline.set('#concept',{autoAlpha:1},'pintura+=1.51')
+ .from('#concept h2',{opacity:0,yPercent:15*motion,scale:1-.15*motion,duration:.65},'pintura+=1.57')
+ .from('#concept strong',{opacity:0,yPercent:14*motion,duration:.5},'pintura+=1.81')
+ .from('#concept p',{opacity:0,y:30*motion,duration:.52},'pintura+=2.15')
+ .to({},{duration:.24},'pintura+=2.67')
 })

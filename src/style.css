@@ -6,12 +6,10 @@
 :root{--red:#d71920;--yellow:#ffe000;--paper:#f8f6f1;--ink:#222;--unit:min(1vw,1.9svh)}
 *{box-sizing:border-box}
 body{margin:0;font:500 16px Poppins,sans-serif;background:var(--paper);color:var(--ink)}
-main{height:590svh}
+main{height:427.36svh}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;text-align:center;background:radial-gradient(ellipse at center,#fffaf5,transparent 76%)}
 header{position:absolute;inset:4.6% 4.5% auto;display:flex;align-items:center;justify-content:space-between;z-index:8}
-.brand{font-weight:800;font-size:clamp(15px,1.6vw,38px);letter-spacing:-.045em;transform:skew(-9deg)}
-b,.brand span,strong{color:var(--red)}
-.brand span{font-weight:500}
+b,strong{color:var(--red)}
 button{border:1px solid #2224;border-radius:50%;width:44px;height:44px;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
 button:hover{background:#8882}
 section{position:absolute;inset:0;display:grid;place-content:center;pointer-events:none}
@@ -45,7 +43,7 @@ button{width:36px;height:36px}
 #paint{--span:84%}
 #concept p{max-width:85vw;font-size:min(4.4vw,2.7svh)}
 #cue{bottom:4%}
-main{height:500svh}
+main{height:367.23svh}
 }
 @media(prefers-reduced-motion:reduce){.object img{animation:none}}
 button[hidden]{display:none} @media(max-aspect-ratio:1/1){h1{font-size:8.9vw}.copy:has(+ #paint) p{font-size:8vw}#concept h2{font-size:15vw}}
@@ -55,3 +53,4 @@ button[hidden]{display:none} @media(max-aspect-ratio:1/1){h1{font-size:8.9vw}.co
  .object:first-child{margin-top:-4svh}
  .object:nth-child(4){margin-top:4svh}
 }
+.official{width:clamp(68px,8.2vw,166px);height:auto;margin:-1.3vw 0 0 -1vw} header{align-items:flex-start}
