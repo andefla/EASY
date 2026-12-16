@@ -89,7 +89,7 @@
        const scroll={trigger:panel,start:'top bottom',end:'bottom top',scrub:true}
        if(m){
          gsap.fromTo(glyph,{yPercent:12},{yPercent:-26,scale:1.2,scrollTrigger:scroll})
-         gsap.fromTo(floats,{rotation:-16,yPercent:44},{rotation:18,yPercent:-90,scrollTrigger:scroll})
+         if(floats.length)gsap.fromTo(floats,{rotation:-16,yPercent:44},{rotation:18,yPercent:-90,scrollTrigger:scroll})
          rows.forEach(row=>gsap.from(row,{opacity:0,y:18,scrollTrigger:{trigger:row,start:'top 99%',end:'top 80%',scrub:true}}))
        }
        planes.forEach(plane=>{

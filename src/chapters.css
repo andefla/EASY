@@ -71,14 +71,13 @@
 .chapter>.prop{width:min(12vw,20svh);left:var(--far);top:5%;z-index:1}
 .chapter>.prop+.prop{left:var(--near);top:80%;z-index:4;width:14%}
 #A .scene-art{--x:20%;--width:min(43vw,98svh);--y:102%;translate:-50% -100%}
-#A .scene-art img{max-height:none}
+:is(#A,#Y) .scene-art img{max-height:none;filter:none}
+#Y .scene-art{--width:min(41vw,115svh);--x:0%;--y:102%;translate:0 -100%}
 #A>.prop{left:30%}
 #S{--width:22%;--y:45%;--x:78%}
 #S .method{position:absolute;bottom:4.5%;left:57%;width:42%;text-align:center;font-weight:700;font-size:calc(1.35 * var(--u));color:var(--accent)}
 #S>.prop{left:58%;top:61%;width:11%}
-#Y>.lampara{top:-5%}
-#Y>.pintura{width:11%;top:74%}
-@media(prefers-reduced-motion:no-preference){.chapter:not(#A) .scene-art img{animation:drift 5s ease-in-out alternate infinite}}
+@media(prefers-reduced-motion:no-preference){.chapter:not(#A,#Y) .scene-art img{animation:drift 5s ease-in-out alternate infinite}}
 @media(max-aspect-ratio:1/1){
  .screen{position:relative;height:auto;overflow:clip}
  .runway{height:300svh}
@@ -97,13 +96,12 @@
  .chapter-copy p{font-size:clamp(16px,4.16vw,23px);line-height:1.42;margin-top:.55em}
  .strategy{margin:1em 0 2em}
  .action+.action{margin-top:1.5em}
+ #Y .scene-art{--width:min(100vw,54svh);--y:43svh;mask-image:linear-gradient(black 86%,transparent)}
  #A .scene-art{--width:min(96vw,46svh);--x:50%;--y:43svh;mask-image:linear-gradient(black 85%,transparent)}
  #A>.prop{left:3%;top:6svh}
  #S{--width:43%;--x:50%;--y:21svh}
  #S>.prop{left:12%;top:23svh;width:19%}
  #S .method{position:relative;inset:auto;margin-top:2em;width:100%;font-size:3.8vw}
- #Y>.lampara{top:-1svh;left:10%}
- #Y>.pintura{width:19%;left:73%;top:23svh}
 }
 #S .scene-art img{max-height:62svh}
 .method small{display:block;font-size:.78em;line-height:1.25;font-weight:500;color:white;margin:.4em auto 0;max-width:85%}

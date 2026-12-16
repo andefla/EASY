@@ -9,7 +9,7 @@ const pillars=[
  ['Las recomendaciones de EasyDoro','Consejos prácticos y contenidos animados en su sección semanal, inspirados en las necesidades de los oyentes.'],
  ['De las conversaciones a las soluciones','Cada mes crearemos contenidos sobre las soluciones de EASY a partir de los temas que más interesan a las audiencias.']
  ]},
- {name:'Ayuda',props:['brocha'],hero:{item:'familia',alt:'Un padre y su hijo sonríen juntos',travel:4},
+ {name:'Ayuda',props:['brocha'],hero:{item:'padre-hijo',alt:'Un padre y su hijo sonríen juntos',travel:4},
  title:'Porque transformar un hogar también puede transformar una vida.',
  text:'Con Bésame y Tropicana conoceremos a familias que sueñan con renovar su hogar y aún no han podido hacerlo. EASY y Bésame harán realidad el sueño de una de ellas.',
  actions:[
@@ -25,7 +25,7 @@ const pillars=[
  ['EASY llega a tu ciudad','Activamos estratégicamente las tiendas EASY, potenciando su visibilidad, atrayendo nuevas audiencias y generando oportunidades de visita.'],
  ['Nuestras marcas se toman EASY','Con nuestros talentos, transmisiones y experiencias en punto de venta, conectamos con las comunidades antes, durante y después de cada activación.']
  ],method:['Mapear','Conocer','Activar','Aprender']},
- {name:'Y celebra',props:['lampara','pintura'],hero:{item:'sillon',tilt:-5},fan:null,casa:null,
+ {name:'Y celebra',props:[],fan:{item:'soccer',alt:'Dos aficionados celebran juntos una jugada',travel:4},casa:null,
  title:'La pasión también nos hace expertos.',
  text:'El deporte será un territorio de EXPERTOS EASY, conectando la pasión de los colombianos con oportunidades de escuchar, ayudar, sumar y celebrar junto a nuestras marcas deportivas.',
  actions:[
