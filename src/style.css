@@ -1,0 +1,53 @@
+@font-face{font-family:Poppins;src:url(../fonts/poppins-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(../fonts/poppins-latin-500-normal.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(../fonts/poppins-latin-700-normal.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Poppins;src:url(../fonts/poppins-latin-800-normal.woff2);font-weight:800;font-display:swap}
+@font-face{font-family:Poppins;src:url(../fonts/poppins-latin-900-normal.woff2);font-weight:900;font-display:swap}
+:root{--red:#d71920;--yellow:#ffe000;--paper:#f8f6f1;--ink:#222;--unit:min(1vw,1.9svh)}
+*{box-sizing:border-box}
+body{margin:0;font:500 16px Poppins,sans-serif;background:var(--paper);color:var(--ink)}
+main{height:590svh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;text-align:center;background:radial-gradient(ellipse at center,#fffaf5,transparent 76%)}
+header{position:absolute;inset:4.6% 4.5% auto;display:flex;align-items:center;justify-content:space-between;z-index:8}
+.brand{font-weight:800;font-size:clamp(15px,1.6vw,38px);letter-spacing:-.045em;transform:skew(-9deg)}
+b,.brand span,strong{color:var(--red)}
+.brand span{font-weight:500}
+button{border:1px solid #2224;border-radius:50%;width:44px;height:44px;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+button:hover{background:#8882}
+section{position:absolute;inset:0;display:grid;place-content:center;pointer-events:none}
+h1,h2,p{margin:0}
+h1,h2{font-size:calc(6.15 * var(--unit));line-height:1.04;font-weight:900;letter-spacing:-.045em}
+h1 span,strong{display:block}
+strong{font-size:1.75em;line-height:1;font-weight:900;letter-spacing:-.055em;padding-right:.05em}
+#cue{position:absolute;bottom:5%;width:100%;display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(13px,1vw,22px)}
+i{display:grid;place-items:center;background:var(--yellow);width:36px;height:36px;border-radius:50%;font:23px Arial}
+.object{position:absolute;pointer-events:none}
+.object img{width:100%;display:block;filter:drop-shadow(0 1.3vw 1vw #4d220c24);animation:float 5s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-.7vw) rotate(2deg)}}
+.copy,#concept{visibility:hidden}
+.copy p{width:57vw;font-size:calc(3.55 * var(--unit));font-weight:700;letter-spacing:-.035em;line-height:1.14}
+.copy:has(+ #paint) p{font-weight:900;font-size:calc(4.5 * var(--unit))}
+#paint{position:absolute;inset:100% 0 auto;height:105%;background:var(--red)}
+#paint img{position:absolute;width:min(39vw,66svh);left:50%;top:0;transform-origin:54% 24%;transform:translate(-54%,-24%) rotate(-19deg);filter:drop-shadow(0 10px 14px #53000044)}
+#concept{color:white;gap:5svh}
+#concept h2{font-size:calc(10.5 * var(--unit));line-height:1}
+#concept strong{color:var(--yellow);font-size:2.18em;line-height:.9}
+#concept p{max-width:61vw;margin:auto;font-size:calc(1.6 * var(--unit));line-height:1.4;letter-spacing:-.025em}
+@media(max-aspect-ratio: 1/1){
+:root{--unit:1.54vw}
+header{inset:3% 6% auto}
+button{width:36px;height:36px}
+.copy p{width:85vw;font-size:min(6.4vw,3.7svh)}
+#paint img{width:79vw}
+#concept p{max-width:85vw;font-size:min(4.4vw,2.7svh)}
+#cue{bottom:4%}
+main{height:500svh}
+}
+@media(prefers-reduced-motion:reduce){.object img{animation:none}}
+button[hidden]{display:none} @media(max-aspect-ratio:1/1){h1{font-size:8.9vw}.copy:has(+ #paint) p{font-size:8vw}#concept h2{font-size:15vw}}
+@media(min-aspect-ratio:2/3) and (max-aspect-ratio:1/1){
+ h1{font-size:7.6vw}
+ .object{max-width:23svh}
+ .object:first-child{margin-top:-4svh}
+ .object:nth-child(4){margin-top:4svh}
+}
