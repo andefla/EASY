@@ -14,8 +14,8 @@
 .bridge .brocha{width:14%;left:0;top:28%}
 .bridge .planta{width:16%;right:-2%;top:58%}
 .bridge .flexometro{width:12%;right:15%;top:9%}
-.chapter{background:var(--red);--text:7%;--image:59%;--far:83%;--near:51%}
-.sun{background:var(--yellow);color:var(--ink);--accent:var(--red);--text:46%;--image:4%;--far:4%;--near:28%}
+.chapter{background:var(--red);--text:7%;--image:59%;--far:83%;--near:77%}
+.sun{background:var(--yellow);color:var(--ink);--accent:var(--red);--text:46%;--image:4%;--far:4%;--near:6%}
 .glyph{position:absolute;left:var(--image);width:37%;top:50%;margin-top:calc(-29 * var(--u));text-align:center;font-size:calc(56 * var(--u));opacity:.19;line-height:1;pointer-events:none}
 .sun .glyph{opacity:.14}
 .mark,.message{position:absolute;left:var(--text);width:47%}
@@ -34,7 +34,7 @@
 .focus .prop{translate:-50% -50%}
 .focus .prop img{max-height:61svh;object-fit:contain}
 .chapter>.prop{width:min(12vw,21svh);left:var(--far);top:6%;z-index:1}
-.chapter>.prop+.prop{left:var(--near);top:81%;width:min(17vw,30svh);z-index:5}
+.chapter>.prop+.prop{left:var(--near);top:84%;width:min(13vw,22svh);z-index:5}
 .closing h2{font-size:calc(8.7 * var(--u))}
 .closing strong{color:var(--yellow);font-size:2.12em;line-height:.94}
 .closing p{font-size:calc(1.75 * var(--u));line-height:1.32;margin:4svh 0}
@@ -89,3 +89,50 @@
  .finale .rodillo-frontal{max-width:25svh}
 }
 .step{z-index:6;pointer-events:none}
+
+/* La apertura conserva su plano. Las acciones comparten la segunda composición. */
+.chapter .body{font-size:calc(1.46 * var(--u))}
+.actions{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:4svh;padding-top:15svh;z-index:6}
+.actions .step{position:static;z-index:auto}
+.actions .message{position:relative;top:auto;transform:none;width:51%;padding-left:calc(4.2 * var(--u))}
+.sun .actions .message{left:42%}
+@media(min-aspect-ratio:1001/1000){.sun .mark,.sun>.step .message{left:42%;width:51%}}
+.actions .number{position:absolute;top:0;left:0;color:var(--accent);font-weight:900;font-size:calc(2.35 * var(--u));letter-spacing:-.06em;line-height:1.07}
+.actions h3{font-size:calc(2.32 * var(--u));line-height:1.07;letter-spacing:-.042em;text-wrap:initial}
+.actions p{margin-top:.75svh;line-height:1.32;max-width:none}
+.actions .body{font-size:calc(1.38 * var(--u))}
+.actions .lead{font-size:calc(1.55 * var(--u))}
+.actions .lead+.body{margin-top:.5svh}
+.actions:has(.step:nth-child(2):last-child){gap:5svh}
+.actions:has(.step:nth-child(2):last-child) h3{font-size:calc(3 * var(--u))}
+.actions .focus{width:calc(var(--size) * var(--u));left:calc(var(--cx) - var(--size) * var(--u) / 2);top:calc(var(--cy) - var(--size) * var(--u) / 2)}
+.actions .step:nth-child(1){--size:24;--cx:74%;--cy:40%}
+.actions .step:nth-child(2){--size:18;--cx:90%;--cy:60%}
+.actions .step:nth-child(3){--size:14;--cx:69%;--cy:77%}
+.actions .step:nth-child(4){--size:15;--cx:89%;--cy:30%}
+.sun .actions .focus{left:calc(100% - var(--cx) - var(--size) * var(--u) / 2)}
+.actions:has(.step:nth-child(4)) .step:first-child{--size:21}
+@media(max-aspect-ratio:1/1){
+ .screen{position:relative;height:auto;overflow:clip}
+ .runway{height:300svh}
+ .bridge{position:sticky;top:0;height:100svh;overflow:hidden}
+ .chapter,.finale{position:relative;overflow:clip}
+ .finale{height:100svh}
+ .chapter{padding:0 7% clamp(44px,9vw,86px)}
+ .chapter>.step{position:relative;padding-top:42svh}
+ .chapter>.prop{top:13svh}
+ .chapter .mark{top:4svh}
+ .chapter .glyph{top:-1svh}
+ .chapter .message,.sun .actions .message{position:relative;left:0;top:auto;width:100%;transform:none}
+ .chapter .body{font-size:clamp(16px,4.15vw,23px);line-height:1.42;max-width:none}
+ .actions{position:relative;gap:clamp(27px,7vw,50px);padding-top:clamp(32px,8vw,62px)}
+ .actions .step{position:relative}
+ .actions .message{padding:0}
+ .actions h3,.actions:has(.step:nth-child(2):last-child) h3{min-height:min(calc(21vw - 24px),80px)}
+ .actions .number{position:static;font-size:clamp(15px,4vw,24px);margin:0 0 .6em}
+ .actions h3,.actions:has(.step:nth-child(2):last-child) h3{width:75%;font-size:clamp(24px,6.3vw,39px);text-wrap:balance}
+ .actions .lead{font-size:clamp(17px,4.6vw,26px);margin-top:1em}
+ .actions .body{margin-top:12px}
+ .actions .focus,.sun .actions .focus{left:auto;right:0;top:0;width:min(24%,104px)}
+ .actions .focus:has(.montage){position:relative;width:72%;margin:1em auto 0}
+}
