@@ -17,7 +17,7 @@ const products=[
  ['taladro',[11,34,22,-17],[19,24,36,-16],3],
  ['lampara',[78,7,17,0],[70,12,32,0],1],
  ['pintura',[15,83,16,-14],[17,78,28,-13],2],
- ['rodillo',[90,53,17,12],[85,75,29,15],3],
+ ['rodillo-frontal',[90,53,17,12],[85,75,29,15],3],
  ['flexometro',[73,88,15,12],null,1],
  ['sillon',[89,64,21,8],[79,83,30,9],2],
  ['planta',[10,54,19,-9],[18,20,27,-8],1],
@@ -73,13 +73,18 @@ gsap.matchMedia().add({mobile:'(max-aspect-ratio:1/1)',reduce:'(prefers-reduced-
  })
  timeline.to('header',{autoAlpha:0,duration:.45},3.86)
  if(reduce){
-   gsap.set(paint,{yPercent:-100,opacity:0})
-   gsap.set('#paint img',{display:'none'})
+   gsap.set(paint,{backgroundColor:'var(--red)',opacity:0})
+   gsap.set('.stroke',{display:'none'})
    timeline.to(paint,{opacity:1,duration:.55},4.38)
  }else{
-   // El centro del cilindro coincide siempre con el límite superior del rojo.
-   timeline.fromTo(paint,{yPercent:18},{yPercent:-100,duration:1.55,ease:'none'},4.14)
-     .to('#paint img',{yPercent:-125,duration:.55,ease:'power1.in'},5.69)
+   // La huella nace en el eje. El acercamiento final saca el mango del plano.
+   const stroke=paint.querySelector('.stroke')
+   const roller=paint.querySelector('.roller')
+   const cover=()=>Math.max(1.01*paint.clientWidth/stroke.offsetWidth,
+     1.1+roller.offsetHeight/paint.clientHeight)
+   timeline.fromTo('.stroke',{yPercent:()=>18*roller.offsetHeight/stroke.offsetHeight},
+     {yPercent:()=>-100*Math.max((mobile && paint.clientWidth/paint.clientHeight<.465?1.1:1.23)*paint.clientHeight,roller.offsetHeight+.4*paint.clientHeight)/stroke.offsetHeight,duration:1.63,ease:'power1.inOut'},4.14)
+     .fromTo(paint,{scale:1},{scale:cover,duration:.77,ease:'power2.inOut'},4.99)
  }
  timeline.set('#concept',{autoAlpha:1},5.65)
  .from('#concept h2',{opacity:0,yPercent:15*motion,scale:1-.15*motion,duration:.65},5.71)

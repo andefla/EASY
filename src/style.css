@@ -27,8 +27,12 @@ i{display:grid;place-items:center;background:var(--yellow);width:36px;height:36p
 .copy,#concept{visibility:hidden}
 .copy p{width:57vw;font-size:calc(3.55 * var(--unit));font-weight:700;letter-spacing:-.035em;line-height:1.14}
 .copy:has(+ #paint) p{font-weight:900;font-size:calc(4.5 * var(--unit))}
-#paint{position:absolute;inset:100% 0 auto;height:105%;background:var(--red)}
-#paint img{position:absolute;width:min(39vw,66svh);left:50%;top:0;transform-origin:54% 24%;transform:translate(-54%,-24%) rotate(-19deg);filter:drop-shadow(0 10px 14px #53000044)}
+/* La huella y la sombra comparten el ancho del pelo, sin las tapas. */
+#paint{position:absolute;inset:0;pointer-events:none;transform-origin:50% 85%;--span:42%}
+.stroke{position:absolute;top:100%;left:calc((100% - var(--span))/2);width:var(--span);height:max(150%,80vw);background:var(--red)}
+.roller{position:absolute;inset:0 0 auto;aspect-ratio:766/887;transform:translateY(-16.35%)}
+.roller::before{content:"";position:absolute;inset:7% 0 auto;height:22%;border-radius:12% / 32%;box-shadow:0 1.1vw 1.3vw #50000066,0 .6vw .42vw #64000055;background:#780808}
+.roller img{position:absolute;width:120.1044%;left:-10.0522%;top:0;filter:drop-shadow(0 .85vw .62vw #36000035)}
 #concept{color:white;gap:5svh}
 #concept h2{font-size:calc(10.5 * var(--unit));line-height:1}
 #concept strong{color:var(--yellow);font-size:2.18em;line-height:.9}
@@ -38,7 +42,7 @@ i{display:grid;place-items:center;background:var(--yellow);width:36px;height:36p
 header{inset:3% 6% auto}
 button{width:36px;height:36px}
 .copy p{width:85vw;font-size:min(6.4vw,3.7svh)}
-#paint img{width:79vw}
+#paint{--span:84%}
 #concept p{max-width:85vw;font-size:min(4.4vw,2.7svh)}
 #cue{bottom:4%}
 main{height:500svh}

@@ -6,10 +6,10 @@
 <title>Hagámoslo EASY · EASY × PRISA Media</title>
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/poppins-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/style.css?v=roller1">
 <script defer src="src/gsap.min.js"></script>
 <script defer src="src/ScrollTrigger.min.js"></script>
-<script defer src="src/story.js"></script>
+<script defer src="src/story.js?v=roller1"></script>
 </head>
 <body>
 <main>
@@ -19,7 +19,9 @@
 <div id="layers"></div>
 <section id="opening"><h1><span>Siempre hay algo</span><span>que amamos</span><strong>mejorar.</strong></h1></section>
 <div id="cue"><i>↓</i> Desliza para explorar</div>
-<div id="paint"><img alt="" src="assets/web/rodillo.webp"></div>
+<div id="paint" aria-hidden="true">
+  <div class="stroke"><div class="roller"><img alt="" src="assets/web/rodillo-frontal.webp"></div></div>
+</div>
 <section id="concept"><h2>Hagámoslo<strong>EASY.</strong></h2><p></p></section>
 </div>
 </main>
