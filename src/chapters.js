@@ -16,7 +16,7 @@
  const invitation=add(bridge,'p','invitation','Compartir lo que sabemos, aprender de los demás y hacer realidad nuestros proyectos <em>con la ayuda adecuada.</em>')
  const question=add(bridge,'p','question','Cuatro maneras de acompañar a los colombianos en sus proyectos.')
  const word=add(bridge,'div','word')
- const letters=pillars.map(({name})=>add(word,'div','letter','<span>'+name[0]+'</span>'+name))
+ const letters=pillars.map(({name,label=name})=>add(word,'div','letter','<span>'+name[0]+'</span>'+label))
  const edges=['brocha','planta','flexometro'].map(item=>photo(bridge,item))
  const chapters=pillars.map(({name,title,text,actions,props,method,hero,fan,casa},i)=>{
    const panel=add(screen,'article','chapter '+(i%2?'sun':''))

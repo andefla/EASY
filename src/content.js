@@ -1,7 +1,7 @@
 // Las imágenes viven en assets/web. Cada plano admite width, x, y, depth,
 // tilt y travel. mobile permite sustituir esos valores en vertical.
 const pillars=[
- {name:'Escucha',props:['herramientas','flexometro'],hero:{item:'easydoro',alt:'EasyDoro'},
+ {name:'Escucha',label:'EXCUCHA Y<br>EXPERTOS',props:['herramientas','flexometro'],hero:{item:'easydoro',alt:'EasyDoro'},
  title:'Escuchamos para entender. Entendemos para ayudar.',
  text:'En Tropicana conoceremos las necesidades y proyectos de los oyentes. EasyDoro les ofrecerá consejos y soluciones para dar el siguiente paso.',
  actions:[
