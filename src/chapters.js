@@ -50,7 +50,7 @@
    return {panel,glyph,mark,lead,rows,floats,planes}
  })
  const end=add(screen,'div','finale')
- const close=add(end,'div','closing','<h2>EXPERTOS<strong>EASY.</strong></h2><p>Los grandes cambios empiezan con una idea.<br>Hagámosla realidad juntos.</p>')
+ const close=add(end,'div','closing','<h2>HAGÁMOSLO<strong>EASY.</strong></h2><p>Los grandes cambios empiezan con una idea.<br>Hagámosla realidad juntos.</p>')
  const last=['easydoro','rodillo-frontal','pintura','taladro'].map(item=>photo(end,item))
 
  gsap.matchMedia().add({portrait:'(max-aspect-ratio:1/1)',reduce:'(prefers-reduced-motion:reduce)',all:'all'},({conditions:{portrait,reduce}})=>{

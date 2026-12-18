@@ -27,7 +27,7 @@ const pillars=[
  ],method:['Mapear','Conocer','Activar','Aprender']},
  {name:'Y celebra',props:[],fan:{item:'soccer',alt:'Dos aficionados celebran juntos una jugada',travel:4},casa:null,
  title:'La pasión también nos hace expertos.',
- text:'El deporte será un territorio de EXPERTOS EASY, conectando la pasión de los colombianos con oportunidades de escuchar, ayudar, sumar y celebrar junto a nuestras marcas deportivas.',
+ text:'El deporte será un territorio de HAGÁMOSLO EASY, conectando la pasión de los colombianos con oportunidades de escuchar, ayudar, sumar y celebrar junto a nuestras marcas deportivas.',
  actions:[
  ['El Jugador Experto','Celebramos el talento y la experiencia de quienes hacen la diferencia en la cancha durante partidos seleccionados de fútbol.'],
  ['La Casa Experta EASY','Un espacio donde nuestros talentos y expertos invitados crearán contenidos deportivos, integrando naturalmente los productos y soluciones de EASY.']
