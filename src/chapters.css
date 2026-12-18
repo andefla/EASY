@@ -109,3 +109,12 @@
  #S .scene-art img{max-height:34svh}
  .method small{font-size:max(14px,.84em)}
 }
+
+/* Letras extraídas del original de EASY, con el mismo espacio para el descendente de la y. */
+.wordmark{padding:0}
+.wordmark img{display:block;width:2.65em;height:auto;margin:.075em auto 0}
+.letter span img{display:block;height:.91em;width:auto;margin:0 auto .07em}
+@media(max-aspect-ratio:1/1){
+ .wordmark img{width:2.52em}
+ .letter span img{height:.94em}
+}

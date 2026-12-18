@@ -16,7 +16,7 @@
  const invitation=add(bridge,'p','invitation','Compartir lo que sabemos, aprender de los demás y hacer realidad nuestros proyectos <em>con la ayuda adecuada.</em>')
  const question=add(bridge,'p','question','Cuatro maneras de acompañar a los colombianos en sus proyectos.')
  const word=add(bridge,'div','word')
- const letters=pillars.map(({name,label=name})=>add(word,'div','letter','<span>'+name[0]+'</span>'+label))
+ const letters=pillars.map(({name,label=name})=>add(word,'div','letter','<span><img src="assets/web/easy-'+name[0]+'.webp" alt="'+name[0]+'"></span>'+label))
  const edges=['brocha','planta','flexometro'].map(item=>photo(bridge,item))
  const chapters=pillars.map(({name,title,text,actions,props,method,hero,fan,casa},i)=>{
    const panel=add(screen,'article','chapter '+(i%2?'sun':''))
@@ -50,7 +50,7 @@
    return {panel,glyph,mark,lead,rows,floats,planes}
  })
  const end=add(screen,'div','finale')
- const close=add(end,'div','closing','<h2>HAGÁMOSLO<strong>EASY.</strong></h2><p>Los grandes cambios empiezan con una idea.<br>Hagámosla realidad juntos.</p>')
+ const close=add(end,'div','closing','<h2>HAGÁMOSLO<strong class="wordmark"><img src="assets/web/easy-word.webp" width="1356" height="454" alt="EASY"></strong></h2><p>Los grandes cambios empiezan con una idea.<br>Hagámosla realidad juntos.</p>')
  const last=['easydoro','rodillo-frontal','pintura','taladro'].map(item=>photo(end,item))
 
  gsap.matchMedia().add({portrait:'(max-aspect-ratio:1/1)',reduce:'(prefers-reduced-motion:reduce)',all:'all'},({conditions:{portrait,reduce}})=>{
